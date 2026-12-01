@@ -17,6 +17,7 @@ export default function TabNavigator({
   setPlayerName,
   isDarkTheme,
   setIsDarkTheme,
+  colors,
 }) {
   return (
     <Tab.Navigator
@@ -54,6 +55,7 @@ export default function TabNavigator({
             setRecords={setRecords}
             playerName={playerName}
             isDarkTheme={isDarkTheme}
+            colors={colors}
           />
         )}
       </Tab.Screen>
@@ -62,7 +64,7 @@ export default function TabNavigator({
         name="Scores"
         options={{ title: "Рекорди", tabBarLabel: "Рекорди" }}
       >
-        {() => <ScoresScreen records={records} />}
+        {() => <ScoresScreen records={records}  colors={colors} />}
       </Tab.Screen>
 
       <Tab.Screen
@@ -77,6 +79,7 @@ export default function TabNavigator({
             setPlayerName={setPlayerName}
             isDarkTheme={isDarkTheme}
             setIsDarkTheme={setIsDarkTheme}
+            colors={colors}
           />
         )}
       </Tab.Screen>

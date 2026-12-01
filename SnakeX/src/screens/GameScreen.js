@@ -1,11 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
-
 import { View, Text, StyleSheet, Pressable } from "react-native";
 
 import Board from "../components/Board";
 import { generateFood, moveSnake } from "../utils/gameLogic";
 
-export default function GameScreen({ difficulty, setRecords, playerName }) {
+export default function GameScreen({
+  difficulty,
+  setRecords,
+  playerName,
+  colors,
+}) {
   const [snake, setSnake] = useState([
     { x: 7, y: 7 },
     { x: 6, y: 7 },
@@ -41,7 +45,6 @@ export default function GameScreen({ difficulty, setRecords, playerName }) {
     if (isOpposite) {
       return;
     }
-
     direction.current = newDirection;
   };
 
@@ -90,7 +93,7 @@ export default function GameScreen({ difficulty, setRecords, playerName }) {
           currentSnake,
           direction.current,
           foodRef.current,
-          false, // Тимчасово тестовий режим
+          false, // тимчасово тестовий режим
         );
 
         if (result.gameOver) {
@@ -118,40 +121,38 @@ export default function GameScreen({ difficulty, setRecords, playerName }) {
   }, [gameOver, isPaused, currentSpeed]);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>SnakeX 🐍</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}> SnakeX🐍</Text>
+      <Text style={[styles.score, { color: colors.text }]}>
+        Рахунок: {score}
+      </Text>
 
-      <Text style={styles.score}>Рахунок: {score}</Text>
-
-      <Board snake={snake} food={food} />
-
+      <Board snake={snake} food={food} colors={colors} />
+      {/* prettier-ignore */}
       <View style={styles.controls}>
+
         <Pressable
           style={styles.button}
-          onPressIn={() => changeDirection({ x: 0, y: -1 })}
-        >
+          onPressIn={() => changeDirection({ x: 0, y: -1 })} >
           <Text style={styles.buttonText}>⬆️</Text>
         </Pressable>
 
         <View style={styles.middleRow}>
           <Pressable
             style={styles.button}
-            onPressIn={() => changeDirection({ x: -1, y: 0 })}
-          >
+            onPressIn={() => changeDirection({ x: -1, y: 0 })} >
             <Text style={styles.buttonText}>⬅️</Text>
           </Pressable>
 
           <Pressable
             style={styles.button}
-            onPressIn={() => changeDirection({ x: 0, y: 1 })}
-          >
+            onPressIn={() => changeDirection({ x: 0, y: 1 })} >
             <Text style={styles.buttonText}>⬇️</Text>
           </Pressable>
 
           <Pressable
             style={styles.button}
-            onPressIn={() => changeDirection({ x: 1, y: 0 })}
-          >
+            onPressIn={() => changeDirection({ x: 1, y: 0 })} >
             <Text style={styles.buttonText}>➡️</Text>
           </Pressable>
         </View>
@@ -159,8 +160,8 @@ export default function GameScreen({ difficulty, setRecords, playerName }) {
         <View style={styles.gameButtons}>
           <Pressable
             style={styles.actionButton}
-            onPress={() => setIsPaused(!isPaused)}
-          >
+            onPress={() => setIsPaused(!isPaused)} >
+
             <Text style={styles.actionButtonText}>
               {isPaused ? "▶️ Продовжити" : "⏸️ Пауза"}
             </Text>
@@ -171,6 +172,7 @@ export default function GameScreen({ difficulty, setRecords, playerName }) {
           </Pressable>
         </View>
       </View>
+
       {gameOver && (
         <View style={styles.gameOverOverlay}>
           <View style={styles.gameOverBox}>
