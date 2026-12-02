@@ -32,7 +32,7 @@ export default function Board({ snake, food, colors }) {
               type = "food";
             }
 
-            return <Cell key={col} type={type} />;
+            return <Cell key={col} type={type} colors={colors} />;
           })}
         </View>
       ))}

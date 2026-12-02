@@ -7,6 +7,10 @@ export const themes = {
     secondaryText: "#555555",
     primary: "#2E8B57",
     border: "#C8D2CC",
+
+    cell: "#E5EAE7",
+    snake: "#2E8B57",
+    food: "#FFE8E8",
   },
 
   dark: {
@@ -17,9 +21,9 @@ export const themes = {
     secondaryText: "#D5E5DA",
     primary: "#8ED6A8",
     border: "#405849",
+
+    cell: "#26382D",
+    snake: "#8ED6A8",
+    food: "#593B43",
   },
 };
-
-
-
-

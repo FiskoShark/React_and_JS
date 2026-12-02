@@ -131,35 +131,40 @@ export default function GameScreen({
       {/* prettier-ignore */}
       <View style={styles.controls}>
 
-        <Pressable
-          style={styles.button}
+        <Pressable style={[
+          styles.button, { backgroundColor: colors.primary }, ]}        
           onPressIn={() => changeDirection({ x: 0, y: -1 })} >
-          <Text style={styles.buttonText}>⬆️</Text>
+          <Text style={[styles.buttonText, { color: colors.surface }]}>
+          ⬆️</Text>
         </Pressable>
 
         <View style={styles.middleRow}>
-          <Pressable
-            style={styles.button}
+          <Pressable style={[
+            styles.button, { backgroundColor: colors.primary }, ]} 
             onPressIn={() => changeDirection({ x: -1, y: 0 })} >
-            <Text style={styles.buttonText}>⬅️</Text>
+            <Text style={[styles.buttonText, { color: colors.surface }]}>
+            ⬅️</Text>
           </Pressable>
 
-          <Pressable
-            style={styles.button}
+          <Pressable style={[
+            styles.button, { backgroundColor: colors.primary }, ]} 
             onPressIn={() => changeDirection({ x: 0, y: 1 })} >
-            <Text style={styles.buttonText}>⬇️</Text>
+            <Text style={[styles.buttonText, { color: colors.surface }]}>
+            ⬇️</Text>
           </Pressable>
 
-          <Pressable
-            style={styles.button}
+          <Pressable style={[
+            styles.button, { backgroundColor: colors.primary }, ]} 
             onPressIn={() => changeDirection({ x: 1, y: 0 })} >
-            <Text style={styles.buttonText}>➡️</Text>
+            <Text style={[styles.buttonText, { color: colors.surface }]}>
+            ➡️</Text>
           </Pressable>
         </View>
 
         <View style={styles.gameButtons}>
-          <Pressable
-            style={styles.actionButton}
+          <Pressable style={[
+            styles.actionButton,
+            { backgroundColor: colors.surface, borderColor: colors.border, }, ]} 
             onPress={() => setIsPaused(!isPaused)} >
 
             <Text style={styles.actionButtonText}>
@@ -167,7 +172,10 @@ export default function GameScreen({
             </Text>
           </Pressable>
 
-          <Pressable style={styles.actionButton} onPress={restartGame}>
+          <Pressable style={[
+            styles.actionButton,
+            { backgroundColor: colors.surface, borderColor: colors.border, }, ]} 
+            onPress={restartGame}>
             <Text style={styles.actionButtonText}>🔄 Перезапустити</Text>
           </Pressable>
         </View>
@@ -175,13 +183,12 @@ export default function GameScreen({
 
       {gameOver && (
         <View style={styles.gameOverOverlay}>
-          <View style={styles.gameOverBox}>
-            <Text style={styles.gameOverTitle}>Гру завершено! 🐍</Text>
+        <View style={[styles.gameOverBox, { backgroundColor: colors.surface }]}>
+          <Text style={[styles.gameOverTitle, { color: colors.text }]}>Гру завершено! 🐍</Text>
+          <Text style={[styles.finalScore, { color: colors.secondaryText }]}>Твій рахунок: {score}</Text>
 
-            <Text style={styles.finalScore}>Твій рахунок: {score}</Text>
-
-            <Pressable style={styles.restartButton} onPress={restartGame}>
-              <Text style={styles.restartButtonText}>Грати знову</Text>
+            <Pressable style={[styles.restartButton, { backgroundColor: colors.primary }]} onPress={restartGame}>
+                <Text style={[styles.restartButtonText, { color: colors.surface }]}>Грати знову</Text>
             </Pressable>
           </View>
         </View>
@@ -193,46 +200,37 @@ export default function GameScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F0F4F8",
     padding: 16,
     alignItems: "center",
   },
   title: {
     fontSize: 30,
     fontWeight: "bold",
-    color: "#2E8B57",
     marginBottom: 10,
   },
   score: {
     fontSize: 18,
     marginBottom: 16,
-    color: "#333",
   },
-
   controls: {
     alignItems: "center",
     marginTop: 20,
     gap: 8,
   },
-
   middleRow: {
     flexDirection: "row",
     gap: 8,
   },
-
   button: {
     width: 60,
     height: 55,
-    backgroundColor: "#2E8B57",
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
   },
-
   buttonText: {
     fontSize: 24,
   },
-
   gameOverOverlay: {
     position: "absolute",
     top: 0,
@@ -244,75 +242,42 @@ const styles = StyleSheet.create({
     alignItems: "center",
     zIndex: 10,
   },
-
   gameOverBox: {
-    backgroundColor: "#FFFFFF",
     padding: 30,
     borderRadius: 20,
     alignItems: "center",
     width: "85%",
   },
-
   gameOverTitle: {
     fontSize: 25,
     fontWeight: "bold",
-    color: "#2E8B57",
     marginBottom: 15,
   },
-
   finalScore: {
     fontSize: 20,
-    color: "#333333",
     marginBottom: 25,
   },
-
   restartButton: {
-    backgroundColor: "#2E8B57",
     paddingVertical: 14,
     paddingHorizontal: 25,
     borderRadius: 12,
   },
-
   restartButtonText: {
-    color: "#FFFFFF",
     fontSize: 18,
     fontWeight: "bold",
   },
-
   gameButtons: {
     flexDirection: "row",
     gap: 10,
     marginTop: 15,
   },
-
   actionButton: {
-    backgroundColor: "#3B6B55",
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 10,
+    borderWidth: 1,
   },
-
   actionButtonText: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "bold",
-  },
-
-  gameButtons: {
-    flexDirection: "row",
-    gap: 10,
-    marginTop: 15,
-  },
-
-  actionButton: {
-    backgroundColor: "#3B6B55",
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-  },
-
-  actionButtonText: {
-    color: "#FFFFFF",
     fontSize: 14,
     fontWeight: "bold",
   },
