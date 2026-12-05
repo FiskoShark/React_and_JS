@@ -69,6 +69,10 @@ export default function GameScreen({
     setFood(newFood);
   };
 
+
+
+
+
   useEffect(() => {
     if (gameOver && !recordSaved.current) {
       recordSaved.current = true;
@@ -281,4 +285,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "bold",
   },
+
+
+
 });

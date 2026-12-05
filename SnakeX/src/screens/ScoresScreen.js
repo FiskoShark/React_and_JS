@@ -1,29 +1,54 @@
 import React from "react";
 import { View, Text, StyleSheet, FlatList } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 
-export default function ScoresScreen({ records }) {
-  const sortedRecords = [...records]
+const medalColors = [
+  ["rgba(255, 215, 100, 0.85)", "rgba(217, 164, 65, 0.20)"], // золото
+  ["rgba(237, 241, 245, 0.85)", "rgba(170, 181, 192, 0.20)"], // срібло
+  ["rgba(232, 177, 141, 0.85)", "rgba(168, 95, 55, 0.20)"], // бронза
+];
+
+
+export default function ScoresScreen({ records, colors, isDarkTheme }) {
+      const sortedRecords = [...records]
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
 
   return (
     <FlatList
+      style={{ backgroundColor: colors.background }}
       data={sortedRecords}
       ListEmptyComponent={
-        <Text style={styles.emptyText}>Поки що порожньо</Text>
-      }
+        <Text style={[styles.emptyText, { color: colors.secondaryText }]}>
+          Поки що порожньо
+        </Text> }
+
       keyExtractor={(item) => item.id}
       renderItem={({ item, index }) => (
-        <View style={styles.scoreCard}>
-          <Text style={styles.rank}>#{index + 1}</Text>
+      <LinearGradient
+        colors={index < 3 ? medalColors[index] : [colors.surface, colors.surface]}
+        start={{ x: 0, y: 0.5 }}
+        end={{ x: 1, y: 0.5 }}
+        style={[styles.scoreCard, { borderColor: colors.border }]} >
 
-          <View style={styles.scoreInfo}>
-            <Text style={styles.playerName}>{item.name}</Text>
-            <Text style={styles.scoreDate}>{item.date}</Text>
-          </View>
+        <Text style={[styles.rank, { color: index < 3 ? isDarkTheme ? "#49300A" : "#49300A" : colors.text }]}>
+          #{index + 1}
+        </Text>
 
-          <Text style={styles.scoreValue}>{item.score} очок</Text>
+        <View style={styles.scoreInfo}>
+          <Text style={[styles.playerName, { color: index < 3 ? isDarkTheme ?"#30251B" : "#30251B" : colors.text }]}>
+            {item.name}
+          </Text>
+          
+          <Text style={[styles.scoreDate, { color: index < 3 ? isDarkTheme ? "#51463C" : "#51463C" : colors.secondaryText }]}>
+            {item.date}
+          </Text>
         </View>
+
+        <Text style={[styles.scoreValue, { color: index < 3 ? isDarkTheme ? "#FFFFFF" : "#30251B" : colors.primary }]}>
+          {item.score} очок
+        </Text>
+      </LinearGradient>
       )}
     />
   );
@@ -50,7 +75,7 @@ const styles = StyleSheet.create({
   scoreCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
     padding: 15,
     marginVertical: 6,
     borderRadius: 12,

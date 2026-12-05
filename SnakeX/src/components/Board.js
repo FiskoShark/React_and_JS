@@ -1,8 +1,12 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Dimensions } from "react-native";
 import Cell from "./Cell";
 
 const BOARD_SIZE = 15;
+
+const SCREEN_WIDTH = Dimensions.get("window").width;
+const BOARD_WIDTH = Math.min(SCREEN_WIDTH - 32, 420);
+const CELL_SIZE = BOARD_WIDTH / BOARD_SIZE;
 
 export default function Board({ snake, food, colors }) {
   return (
@@ -42,14 +46,13 @@ export default function Board({ snake, food, colors }) {
 
 const styles = StyleSheet.create({
   board: {
-    width: "100%",
-    maxWidth: 420,
-    aspectRatio: 1,
+    width: BOARD_WIDTH,
+    height: BOARD_WIDTH,
     alignSelf: "center",
     borderWidth: 2,
   },
   row: {
-    flex: 1,
+    height: CELL_SIZE,
     flexDirection: "row",
   },
 });

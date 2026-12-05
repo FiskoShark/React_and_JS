@@ -6,6 +6,7 @@ import GameScreen from "../screens/GameScreen";
 import ScoresScreen from "../screens/ScoresScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 
+
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator({
@@ -23,14 +24,24 @@ export default function TabNavigator({
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: true,
+        headerShadowVisible: false,
+        headerStyle: {
+          backgroundColor: colors.surface,
+        },
+        headerTintColor: colors.text,
+        headerTitleStyle: {
+          color: colors.text,
+        },
 
-        tabBarActiveTintColor: "#2E8B57",
-        tabBarInactiveTintColor: "#888",
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.secondaryText,
 
         tabBarStyle: {
           height: 65,
           paddingBottom: 8,
           paddingTop: 5,
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
         },
 
         tabBarIcon: ({ color, size, focused }) => {
@@ -62,9 +73,8 @@ export default function TabNavigator({
 
       <Tab.Screen
         name="Scores"
-        options={{ title: "Рекорди", tabBarLabel: "Рекорди" }}
-      >
-        {() => <ScoresScreen records={records}  colors={colors} />}
+        options={{ title: "Рекорди", tabBarLabel: "Рекорди" }} >
+        {() => <ScoresScreen records={records}  colors={colors}   isDarkTheme={isDarkTheme}/>}
       </Tab.Screen>
 
       <Tab.Screen
