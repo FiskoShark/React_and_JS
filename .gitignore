@@ -27,3 +27,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Expo
+.expo/
+web-build/
+
+# Тимчасові файли
+*.tmp
